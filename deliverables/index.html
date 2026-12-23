@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day 3: Eval System for AI-Generated Branded Video Creatives</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='15' font-weight='700' fill='%23fff'%3EE3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span data-i18n="bannerText">Day 3 Submission: 4-tier branded video eval system + calibrated Python harness (N=120, 8/8 unit tests passing).</span>
+      <button type="button" class="top-bar-btn" id="btnCopyOneLiner" data-i18n="btnCopy">Copy submission one-liner</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-mark">E3</span>
+        <span data-i18n="brandTitle">Branded Video Eval</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#funnel" data-i18n="navArch">4-Tier Funnel</a>
+        <a href="#rubric" data-i18n="navRubric">Rubric</a>
+        <a href="#lab" data-i18n="navLab">Validation Lab</a>
+        <a href="#loop" data-i18n="navLoop">Improvement Loop</a>
+        <a href="#code" data-i18n="navCode">Harness Code</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExportJson" data-i18n="btnExport">Export JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge badge-pass" data-i18n="heroBadge1">Grounded in Day 2 Vita Dream Telemetry</span>
+          <span class="badge badge-accent" data-i18n="heroBadge2">Python Harness + Live Simulator</span>
+          <span class="badge" data-i18n="heroBadge3">23/12/2026</span>
+        </div>
+        <h1 data-i18n="heroTitle">Designing &amp; Validating an Evaluation System for AI-Generated Branded Video Creatives</h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          Standard video benchmarks (FVD, VBench) measure pixel aesthetics, not whether a brand can legally and confidently publish an ad. This blueprint pairs a fail-fast 4-tier eval funnel with statistically calibrated judges and node-level failure attribution to predict publish-readiness and drive concrete agent fixes.
+        </p>
+        <div class="kpi-grid" id="heroKpis"></div>
+      </div>
+    </section>
+
+    <!-- 01: 4-Tier Funnel -->
+    <section class="section" id="funnel">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="sec1Eye">01 / Core thesis and architecture</div>
+          <h2 data-i18n="sec1Title">Why generic video evals fail: the 4-tier fail-fast funnel</h2>
+          <p class="section-desc" data-i18n="sec1Desc"></p>
+        </div>
+
+        <div class="funnel-layout">
+          <div class="tier-stack" id="tierStack"></div>
+          <div class="card" id="tierDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: Rubric -->
+    <section class="section" id="rubric">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="sec2Eye">02 / Publish-ready rubric</div>
+          <h2 data-i18n="sec2Title">Decomposed Binary Checklist (5 Axes, 15 Criteria)</h2>
+          <p class="section-desc" data-i18n="sec2Desc"></p>
+        </div>
+
+        <div class="filter-row" id="rubricFilters">
+          <button type="button" class="pill is-active" data-filter="ALL" data-i18n="filterAll">All Criteria</button>
+          <button type="button" class="pill" data-filter="HARD" data-i18n="filterHard">Hard-Fail Blockers</button>
+          <button type="button" class="pill" data-filter="SOFT" data-i18n="filterSoft">Soft-Fail Quality</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thCode">Code</th>
+                <th data-i18n="thAxis">Axis</th>
+                <th data-i18n="thCheck">Atomic Binary Check</th>
+                <th data-i18n="thTier">Tier</th>
+                <th data-i18n="thSeverity">Severity</th>
+                <th data-i18n="thEvidence">Day 2 Grounding</th>
+              </tr>
+            </thead>
+            <tbody id="rubricBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Validation & Calibration Lab -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="sec3Eye">03 / Validation and statistical calibration</div>
+          <h2 data-i18n="sec3Title">Proving the Eval Predicts Publish-Ready Work</h2>
+          <p class="section-desc" data-i18n="sec3Desc"></p>
+          <div class="callout" data-i18n="synthNote"></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Real Python Output -->
+          <div class="card">
+            <h3>Gold-Set Calibration Output (N = 120, FAIL = Positive)</h3>
+            <p>Computed directly by <code>eval_harness/run_eval.py</code> (seed 20261223).</p>
+            <div class="cm-grid" id="cmGrid"></div>
+            <div id="calibrationSummary"></div>
+          </div>
+
+          <!-- Interactive What-If Simulator -->
+          <div class="card">
+            <h3 data-i18n="simTitle">Interactive Calibration &amp; CPPA What-If Simulator</h3>
+            <p data-i18n="simDesc"></p>
+            <div style="margin-top: 14px;">
+              <div class="slider-group">
+                <div class="slider-head"><span>Judge Sensitivity (Recall on FAIL)</span><span class="mono" id="valSe">0.91</span></div>
+                <input type="range" id="slSe" min="0.55" max="0.99" step="0.01" value="0.91" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Judge Specificity (True PASS Rate)</span><span class="mono" id="valSp">0.95</span></div>
+                <input type="range" id="slSp" min="0.55" max="0.99" step="0.01" value="0.95" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>True Defect Prevalence (p_true)</span><span class="mono" id="valPrev">0.49</span></div>
+                <input type="range" id="slPrev" min="0.10" max="0.80" step="0.01" value="0.49" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><span>Self-QC Retry Cap (Audio/Render)</span><span class="mono" id="valCap">2</span></div>
+                <input type="range" id="slCap" min="1" max="6" step="1" value="2" />
+              </div>
+            </div>
+            <div class="sim-output-grid" id="simOutputs"></div>
+          </div>
+        </div>
+
+        <!-- Slice Gates & A/B Release Gate -->
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="card">
+            <h3>Stratified Slice Gates (Anti-Simpson's Paradox)</h3>
+            <p style="margin-bottom: 12px;">Every critical brand slice must independently clear <code>kappa &gt;= 0.60</code>, <code>P &gt;= 0.80</code>, <code>R &gt;= 0.70</code>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thSlice">Stratified Slice</th>
+                    <th class="num" data-i18n="thN">N</th>
+                    <th class="num" data-i18n="thKappa">Cohen's k</th>
+                    <th class="num" data-i18n="thPrec">Precision</th>
+                    <th class="num" data-i18n="thRec">Recall</th>
+                    <th data-i18n="thGate">Gate</th>
+                  </tr>
+                </thead>
+                <tbody id="sliceBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" id="abReleaseCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Closing the Loop -->
+    <section class="section" id="loop">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="sec4Eye">04 / Closing the loop</div>
+          <h2 data-i18n="sec4Title">Turning Eval Failures into Concrete Agent Harness Upgrades</h2>
+          <p class="section-desc" data-i18n="sec4Desc"></p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 18px;">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thFailCode">Failure Code</th>
+                <th class="num" data-i18n="thCount">Hits</th>
+                <th data-i18n="thLayer">Harness Owner Layer</th>
+                <th data-i18n="thFix">Concrete Engineering Fix</th>
+              </tr>
+            </thead>
+            <tbody id="attrBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Dev vs Private Holdout Ratchet</h3>
+            <p>Engineers debug on the public Dev Set (N=80), but release promotion runs on a blind Private Holdout (N=40) rotated 30% monthly so prompts cannot overfit to judge quirks.</p>
+          </div>
+          <div class="card">
+            <h3>2. A/A Noise Floor &amp; pass^k</h3>
+            <p>Measure natural run-to-run variance (&Delta;<sub>AA</sub>) first. Track both <code>pass@3</code> (creative exploration) and <code>pass^3</code> (production consistency) so flaky agents cannot ship.</p>
+          </div>
+          <div class="card">
+            <h3>3. Weekly Disagreement Audit</h3>
+            <p>Sample 10 human-vs-judge disagreements (FP + FN) weekly. Classify root cause: ambiguous rubric, VLM surface bias, or annotator slip, then re-verify on held-out clips.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: Reproducible Code -->
+    <section class="section" id="code">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="sec5Eye">05 / Reproducible Python harness</div>
+          <h2 data-i18n="sec5Title">Zero-Dependency Reference Implementation</h2>
+          <p class="section-desc" data-i18n="sec5Desc"></p>
+        </div>
+
+        <div class="card">
+          <h3>Repository Structure &amp; Verification Commands</h3>
+          <pre class="code-box">day3-branded-video-eval/
+├── eval_harness/
+│   ├── metrics.py      # Confusion matrix, Cohen's kappa, Rogan-Gladen, Wilson CI, Paired Bootstrap, pass@k / pass^k
+│   ├── gates.py        # Tier 0 deterministic, Tier 1 probes, Tier 2 VLM binary judge + attribution map
+│   ├── benchmark.py    # Seeded N=120 stratified calibration dataset grounded in Day 2 Vita Dream telemetry
+│   └── run_eval.py     # End-to-end audit runner -> deliverables/eval_results.json
+├── tests/
+│   └── test_eval_harness.py  # 8 unit tests (constant-judge rejection, Rogan-Gladen recovery, Tier 0 fail-fast)
+└── deliverables/       # Static bilingual web report + live simulator (GitHub Pages ready)
+
+# Run end-to-end benchmark &amp; unit tests (Python 3.10+, 0 external dependencies required for core):
+python -X utf8 -B -m eval_harness.run_eval
+python -X utf8 -B -m pytest -q</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Le Song Thao (2A202603534) &middot; VinSmartFuture Day 3 &middot; Branded Video Eval System</span>
+      <span>GitHub Repo: <a href="https://github.com/lesongthao/day3-branded-video-eval" target="_blank" rel="noopener" style="text-decoration: underline;">lesongthao/day3-branded-video-eval</a></span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
