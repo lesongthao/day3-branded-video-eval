@@ -147,31 +147,31 @@ export default function App() {
 
         {/* 4 Tab gọn gàng của shadcn/ui */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted/80 p-1.5 sm:grid-cols-4">
+          <TabsList className="grid w-full grid-cols-2 items-stretch gap-1.5 rounded-xl border border-border bg-muted/80 p-1.5 group-data-[orientation=horizontal]/tabs:h-auto sm:grid-cols-4">
             <TabsTrigger
               value="overview"
-              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
             >
               <LayoutGrid className="size-4" />
               <span>1. Tổng quan</span>
             </TabsTrigger>
             <TabsTrigger
               value="rubric"
-              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
             >
               <ListChecks className="size-4" />
               <span>2. Tiêu chí</span>
             </TabsTrigger>
             <TabsTrigger
               value="validation"
-              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
             >
               <SlidersHorizontal className="size-4" />
               <span>3. Kiểm chứng</span>
             </TabsTrigger>
             <TabsTrigger
               value="loop"
-              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
             >
               <Wrench className="size-4" />
               <span>4. Sửa Agent</span>
