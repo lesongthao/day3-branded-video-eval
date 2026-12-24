@@ -33,17 +33,18 @@ export function RubricTab() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
+      <CardHeader className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0 max-w-xl space-y-1">
           <CardTitle className="text-lg">Bảng tiêu chí sẵn sàng xuất bản</CardTitle>
           <CardDescription>
             15 câu hỏi Đạt/Lỗi tách rõ lỗi chặn cứng (bắt buộc dừng đăng) và lỗi chất lượng mềm (gợi ý cải thiện).
           </CardDescription>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:flex-nowrap">
           <Button
             size="sm"
+            className="whitespace-nowrap"
             variant={filter === "ALL" ? "default" : "outline"}
             onClick={() => setFilter("ALL")}
           >
@@ -51,6 +52,7 @@ export function RubricTab() {
           </Button>
           <Button
             size="sm"
+            className="whitespace-nowrap"
             variant={filter === "HARD" ? "default" : "outline"}
             onClick={() => setFilter("HARD")}
           >
@@ -58,6 +60,7 @@ export function RubricTab() {
           </Button>
           <Button
             size="sm"
+            className="whitespace-nowrap"
             variant={filter === "SOFT" ? "default" : "outline"}
             onClick={() => setFilter("SOFT")}
           >

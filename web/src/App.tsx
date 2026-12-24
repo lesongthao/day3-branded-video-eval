@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, Layers, Moon, Sun } from "lucide-react";
+import { Download, Layers, LayoutGrid, ListChecks, Moon, SlidersHorizontal, Sun, Wrench } from "lucide-react";
 import { Badge } from "@/components/ui/shadcn/badge";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
@@ -147,18 +147,34 @@ export default function App() {
 
         {/* 4 Tab gọn gàng của shadcn/ui */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-1 p-1 sm:grid-cols-4">
-            <TabsTrigger value="overview" className="py-2 text-xs sm:text-sm">
-              1. Tổng quan
+          <TabsList className="grid h-auto w-full grid-cols-2 gap-1.5 rounded-xl border border-border bg-muted/80 p-1.5 sm:grid-cols-4">
+            <TabsTrigger
+              value="overview"
+              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+            >
+              <LayoutGrid className="size-4" />
+              <span>1. Tổng quan</span>
             </TabsTrigger>
-            <TabsTrigger value="rubric" className="py-2 text-xs sm:text-sm">
-              2. Tiêu chí
+            <TabsTrigger
+              value="rubric"
+              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+            >
+              <ListChecks className="size-4" />
+              <span>2. Tiêu chí</span>
             </TabsTrigger>
-            <TabsTrigger value="validation" className="py-2 text-xs sm:text-sm">
-              3. Kiểm chứng
+            <TabsTrigger
+              value="validation"
+              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+            >
+              <SlidersHorizontal className="size-4" />
+              <span>3. Kiểm chứng</span>
             </TabsTrigger>
-            <TabsTrigger value="loop" className="py-2 text-xs sm:text-sm">
-              4. Sửa Agent
+            <TabsTrigger
+              value="loop"
+              className="gap-2 rounded-lg py-2.5 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm sm:text-sm"
+            >
+              <Wrench className="size-4" />
+              <span>4. Sửa Agent</span>
             </TabsTrigger>
           </TabsList>
 
@@ -179,7 +195,7 @@ export default function App() {
 
       <footer className="mt-10 border-t border-border py-5">
         <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>Lê Sông Thao (2A202603534) | VinSmartFuture Day 3 (shadcn/ui)</span>
+          <span>Lê Sông Thao (2A202603534) | VinSmartFuture Day 3</span>
           <a
             href="https://github.com/lesongthao/day3-branded-video-eval"
             target="_blank"
