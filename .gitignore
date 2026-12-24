@@ -3,5 +3,3 @@ __pycache__/
 .pytest_cache/
 .env
 .DS_Store
-web/node_modules/
-web/dist/
