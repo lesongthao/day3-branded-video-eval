@@ -171,11 +171,19 @@ def run_full_audit() -> dict[str, object]:
 
 
 def main() -> None:
-    """Chạy kiểm toán, in tóm tắt ra terminal và lưu kết quả JSON vào deliverables/."""
+    """Chạy kiểm toán, in tóm tắt ra terminal và lưu kết quả JSON vào deliverables/ và web/public/."""
     report = run_full_audit()
-    out_path = Path(__file__).resolve().parent.parent / "deliverables" / "eval_results.json"
+    repo_root = Path(__file__).resolve().parent.parent
+    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    out_path = repo_root / "deliverables" / "eval_results.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    out_path.write_text(payload, encoding="utf-8")
+
+    web_dir = repo_root / "web"
+    if web_dir.is_dir():
+        web_out = web_dir / "public" / "eval_results.json"
+        web_out.parent.mkdir(parents=True, exist_ok=True)
+        web_out.write_text(payload, encoding="utf-8")
 
     cal = report["calibration"]
     ab = report["ab_release_gate"]
