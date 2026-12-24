@@ -195,7 +195,7 @@ export const FUNNEL_TIERS: TierInfo[] = [
     id: "t0",
     step: "Tầng 0",
     title: "Kiểm tra quy tắc trước render",
-    cost: "0 credit · Dưới 50 ms",
+    cost: "0 credit, dưới 50 ms",
     stoppedKey: "Tier 0 (Deterministic)",
     summary: "Chặn ngay lỗi kỹ thuật và pháp lý trước khi tốn 1.000 credit tạo video.",
     bullets: [
@@ -208,7 +208,7 @@ export const FUNNEL_TIERS: TierInfo[] = [
     id: "t1",
     step: "Tầng 1",
     title: "Đo kiểm âm thanh và bao bì",
-    cost: "~10 credit · Dưới 5 giây",
+    cost: "~10 credit, dưới 5 giây",
     stoppedKey: "Tier 1 (Multimodal Probes)",
     summary: "Dùng mô hình nhỏ bắt lỗi đọc nhầm và biến dạng bao bì giữa các cảnh.",
     bullets: [
@@ -221,7 +221,7 @@ export const FUNNEL_TIERS: TierInfo[] = [
     id: "t2",
     step: "Tầng 2",
     title: "Chấm sáng tạo bằng AI hiệu chuẩn",
-    cost: "~55 credit · Dưới 18 giây",
+    cost: "~55 credit, dưới 18 giây",
     stoppedKey: "Tier 2 (Calibrated VLM)",
     summary: "Chỉ chạy trên video qua Tầng 0 và 1; chấm bằng bảng câu hỏi Đạt/Lỗi.",
     bullets: [

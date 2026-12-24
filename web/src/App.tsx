@@ -60,7 +60,7 @@ export default function App() {
             <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground">
               <Layers className="size-4" />
             </span>
-            <span className="text-sm font-semibold tracking-tight">Day 3 · Eval Video AI</span>
+            <span className="text-sm font-semibold tracking-tight">Day 3: Đánh giá Video AI</span>
           </div>
 
           <div className="flex items-center gap-2">
