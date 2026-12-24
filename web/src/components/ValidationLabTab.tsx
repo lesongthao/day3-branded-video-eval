@@ -58,8 +58,8 @@ export function ValidationLabTab({ report }: ValidationLabTabProps) {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Cột trái: Kết quả thật từ bộ Python */}
         <div className="space-y-5 lg:col-span-7">
-          <Card>
-            <CardHeader className="flex flex-row items-start justify-between gap-3 pb-3">
+          <Card className="gap-4 py-5">
+            <CardHeader className="flex flex-row items-start justify-between gap-3 px-5 pb-0">
               <div className="space-y-1">
                 <CardTitle className="text-base">
                   Ma trận nhầm lẫn trên {report.metadata.n_items} mẫu chuẩn
@@ -72,7 +72,7 @@ export function ValidationLabTab({ report }: ValidationLabTabProps) {
                 {cal.calibration_gate_passed ? "Đạt ngưỡng" : "Bị chặn"}
               </Badge>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 px-5">
               <div className="num-tabular grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-lg border border-border bg-muted/40 p-3">
                   <div className="text-xl font-bold text-foreground">{cm.tp}</div>
@@ -112,14 +112,14 @@ export function ValidationLabTab({ report }: ValidationLabTabProps) {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="pb-3">
+          <Card className="gap-4 py-5">
+            <CardHeader className="px-5 pb-0">
               <CardTitle className="text-base">Cổng kiểm định theo 4 nhóm chủ đề</CardTitle>
               <CardDescription>
                 Mỗi nhóm phải tự vượt ngưỡng κ ≥ 0,60, chuẩn xác ≥ 80%, độ nhạy ≥ 70%.
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-5">
               <div className="overflow-x-auto rounded-lg border border-border">
                 <Table className="num-tabular">
                   <TableHeader>
@@ -184,14 +184,14 @@ export function ValidationLabTab({ report }: ValidationLabTabProps) {
         </div>
 
         {/* Cột phải: Bộ mô phỏng kéo thả */}
-        <Card className="lg:col-span-5">
-          <CardHeader>
+        <Card className="gap-4 py-5 lg:col-span-5">
+          <CardHeader className="px-5 pb-0">
             <CardTitle className="text-base">Mô phỏng hiệu chuẩn trực tiếp</CardTitle>
             <CardDescription>
               Kéo thanh trượt để thử xem giám khảo kém nhạy hoặc lặp quá nhiều ảnh hưởng chi phí thế nào.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-4 px-5">
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-medium">
                 <span>Độ nhạy giám khảo (bắt lỗi thật)</span>

@@ -32,8 +32,8 @@ export function RubricTab() {
   );
 
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <Card className="gap-4 py-5">
+      <CardHeader className="flex flex-col gap-4 px-5 pb-0 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 max-w-xl space-y-1">
           <CardTitle className="text-lg">Bảng tiêu chí sẵn sàng xuất bản</CardTitle>
           <CardDescription>
@@ -69,7 +69,7 @@ export function RubricTab() {
         </div>
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="px-5">
         <div className="overflow-x-auto rounded-lg border border-border">
           <Table>
             <TableHeader>
