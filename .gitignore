@@ -2,6 +2,14 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
+.env.*
 .DS_Store
+Thumbs.db
+
+# Web React + Vite generated files
 web/node_modules/
 web/dist/
+
+# Synced copies from single source of truth
+web/public/assets/day3/
+web/public/data/day3/

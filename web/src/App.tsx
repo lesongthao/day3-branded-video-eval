@@ -1,211 +1,206 @@
 import { useEffect, useState } from "react";
-import { Download, Layers, LayoutGrid, ListChecks, Moon, SlidersHorizontal, Sun, Wrench } from "lucide-react";
-import { Badge } from "@/components/ui/shadcn/badge";
-import { Button } from "@/components/ui/shadcn/button";
-import { Card, CardContent } from "@/components/ui/shadcn/card";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/shadcn/tabs";
-import { OverviewFunnelTab } from "@/components/OverviewFunnelTab";
-import { RubricTab } from "@/components/RubricTab";
-import { ValidationLabTab } from "@/components/ValidationLabTab";
-import { AgentLoopTab } from "@/components/AgentLoopTab";
-import { FALLBACK_REPORT, formatVnNumber, type EvalReport } from "@/data/day3Data";
+  ClipboardCheck,
+  GitBranch,
+  Layers,
+  Moon,
+  Scale,
+  Sun,
+} from "lucide-react";
+import "preline";
+import { BenchmarkTab } from "@/components/BenchmarkTab";
+import { CalibrationTab } from "@/components/CalibrationTab";
+import { OverviewTab } from "@/components/OverviewTab";
+import { WorkflowHandoffTab } from "@/components/WorkflowHandoffTab";
+import { formatVi, resolvePublicUrl } from "@/lib/evalUtils";
+import type {
+  BenchmarkCase,
+  CalibrationAudit,
+  Day3Contract,
+  EvalReport,
+  WorkflowDoc,
+} from "@/types";
 
-export default function App() {
-  const [dark, setDark] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
-  const [report, setReport] = useState<EvalReport>(FALLBACK_REPORT);
+interface LoadedDay3 {
+  report: EvalReport;
+  cases: BenchmarkCase[];
+  calibration: CalibrationAudit;
+  contract: Day3Contract;
+  workflow: WorkflowDoc;
+}
+
+const NAV_TABS = [
+  { id: "overview", label: "Tổng quan 3 tầng", icon: Layers },
+  { id: "benchmark", label: "12 ca kiểm định", icon: ClipboardCheck },
+  { id: "calibration", label: "Hiệu chuẩn Judge", icon: Scale },
+  { id: "workflow", label: "Workflow và Bàn giao", icon: GitBranch },
+] as const;
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<string>("overview");
+  const [dark, setDark] = useState<boolean>(false);
+  const [data, setData] = useState<LoadedDay3 | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}eval_results.json`)
-      .then((res) => (res.ok ? res.json() : FALLBACK_REPORT))
-      .then((data: EvalReport) => {
-        if (data?.calibration && data?.funnel_economics) {
-          setReport(data);
+    window.HSStaticMethods?.autoInit();
+  }, [activeTab, data]);
+
+  useEffect(() => {
+    let mounted = true;
+    async function load() {
+      try {
+        const [rRes, cRes, calRes, conRes] = await Promise.all([
+          fetch(resolvePublicUrl("data/day3/eval_report.json")),
+          fetch(resolvePublicUrl("data/day3/benchmark_cases.json")),
+          fetch(resolvePublicUrl("data/day3/calibration_audit.json")),
+          fetch(resolvePublicUrl("data/day3/day3_eval_contract.json")),
+        ]);
+        if (!rRes.ok || !cRes.ok || !calRes.ok || !conRes.ok) {
+          throw new Error("Không thể tải dữ liệu kiểm định Ngày 3.");
         }
-      })
-      .catch(() => {
-        setReport(FALLBACK_REPORT);
-      });
+        const [report, casesPayload, calibration, contract]: [
+          EvalReport,
+          { cases: BenchmarkCase[] },
+          CalibrationAudit,
+          Day3Contract,
+        ] = await Promise.all([rRes.json(), cRes.json(), calRes.json(), conRes.json()]);
+
+        const wfRes = await fetch(resolvePublicUrl(report.workflow_meta.relative_path));
+        if (!wfRes.ok) {
+          throw new Error("Không tải được tệp workflow kiểm định Ngày 3.");
+        }
+        const workflow: WorkflowDoc = await wfRes.json();
+        if (mounted) {
+          setData({
+            report,
+            cases: casesPayload.cases,
+            calibration,
+            contract,
+            workflow,
+          });
+        }
+      } catch (err) {
+        if (mounted) {
+          setError(err instanceof Error ? err.message : "Lỗi tải dữ liệu Ngày 3.");
+        }
+      }
+    }
+    load();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  const cal = report.calibration;
-  const econ = report.funnel_economics;
-  const ab = report.ab_release_gate;
-
-  const handleExport = () => {
-    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "day3_ket_qua_danh_gia_video.json";
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Thanh đầu trang tối giản chuẩn shadcn/ui */}
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-7 place-items-center rounded-md bg-primary text-primary-foreground">
-              <Layers className="size-4" />
+    <div className="min-h-screen bg-gray-50 text-gray-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <header className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur-xs dark:border-neutral-800 dark:bg-neutral-900/95">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex shrink-0 items-center rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-white">
+              Ngày 3
             </span>
-            <span className="text-sm font-semibold tracking-tight">Day 3: Đánh giá Video AI</span>
+            <div>
+              <h1 className="text-sm font-semibold leading-tight text-gray-900 sm:text-base dark:text-white">
+                Kiểm định định lượng video quảng cáo Cocoon Bí Đao
+              </h1>
+              <p className="text-xs text-gray-500 dark:text-neutral-400">
+                Học viên Lê Sông Thao (2A202603534), nối mạch tài sản sống Ngày 1 và 4 Probe Ngày 2
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setDark((d) => !d)}
-              aria-label={dark ? "Chuyển nền sáng" : "Chuyển nền tối"}
-            >
-              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              <span className="hidden sm:inline">{dark ? "Sáng" : "Tối"}</span>
-            </Button>
-            <Button size="sm" onClick={handleExport}>
-              <Download className="size-4" />
-              <span className="hidden sm:inline">Xuất JSON</span>
-            </Button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setDark((prev) => !prev)}
+            aria-label="Đổi giao diện sáng hoặc tối"
+            className="inline-flex shrink-0 cursor-pointer items-center gap-x-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium whitespace-nowrap text-gray-800 hover:bg-gray-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+          >
+            {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            {dark ? "Giao diện sáng" : "Giao diện tối"}
+          </button>
         </div>
+
+        <nav
+          aria-label="Điều hướng kiểm định Ngày 3"
+          role="tablist"
+          className="mx-auto flex max-w-7xl flex-wrap gap-1 border-t border-gray-100 px-4 sm:flex-nowrap sm:overflow-x-auto sm:px-6 dark:border-neutral-800"
+        >
+          {NAV_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-x-2 border-b-2 px-3.5 py-3 text-xs font-medium whitespace-nowrap sm:text-sm ${
+                  active
+                    ? "border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400"
+                    : "border-transparent text-gray-600 hover:text-gray-900 dark:text-neutral-400 dark:hover:text-white"
+                }`}
+              >
+                <Icon className="size-4 shrink-0" />
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-7 px-4 py-8 sm:px-6">
-        {/* Phần mở đầu gọn: 1 tiêu đề + 1 câu luận điểm + 4 chỉ số */}
-        <section className="space-y-5">
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap gap-2">
-              <Badge variant="secondary">Số liệu Vita Dream Day 2</Badge>
-              <Badge variant="outline">8/8 bài kiểm thử Python đạt</Badge>
-            </div>
-            <h1 className="max-w-3xl text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Hệ thống đánh giá video thương hiệu tạo bởi AI
-            </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Kết hợp phễu chặn lỗi sớm 4 tầng, giám khảo AI đã hiệu chuẩn và quy nguyên nhân về từng bộ phận để dự đoán chính xác video sẵn sàng đăng và giảm chi phí sửa lỗi.
-            </p>
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {error ? (
+          <div className="rounded-xl border border-red-200 bg-white p-5 text-sm text-red-700 dark:border-red-900/50 dark:bg-neutral-900 dark:text-red-400">
+            {error}
           </div>
-
-          <div className="num-tabular grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Card>
-              <CardContent className="p-4">
-                <p className="text-xs text-muted-foreground">Đồng thuận giám khảo (κ)</p>
-                <p className="mt-1 text-2xl font-bold text-foreground">
-                  {formatVnNumber(cal.cohen_kappa, 3)}
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Chuẩn xác {formatVnNumber(cal.precision * 100, 1)}%
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <p className="text-xs text-muted-foreground">Tiết kiệm chi phí chấm</p>
-                <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                  -{formatVnNumber(econ.eval_cost_savings_pct, 1)}%
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {formatVnNumber(econ.funnel_eval_credits)} / {formatVnNumber(econ.naive_full_vlm_credits)} credit
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <p className="text-xs text-muted-foreground">Tăng tỷ lệ xuất bản (A/B)</p>
-                <p className="mt-1 text-2xl font-bold text-foreground">
-                  +{formatVnNumber(ab.bootstrap_diff_mean * 100, 1)} điểm %
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Có ý nghĩa thống kê 95%
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-4">
-                <p className="text-xs text-muted-foreground">Giảm chi phí / video đạt</p>
-                <p className="mt-1 text-2xl font-bold text-foreground">
-                  -{formatVnNumber(ab.cppa_reduction_pct, 1)}%
-                </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {formatVnNumber(Math.round(ab.cppa_v1_credits))} → {formatVnNumber(Math.round(ab.cppa_v2_credits))} credit
-                </p>
-              </CardContent>
-            </Card>
+        ) : !data ? (
+          <div className="rounded-xl border border-gray-200 bg-white p-5 text-sm text-gray-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400">
+            Đang nạp dữ liệu kiểm định Ngày 3...
           </div>
-        </section>
-
-        {/* 4 Tab gọn gàng của shadcn/ui */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-5">
-          <TabsList className="grid w-full grid-cols-2 items-stretch gap-1.5 rounded-xl border border-border bg-muted/80 p-1.5 group-data-[orientation=horizontal]/tabs:h-auto sm:grid-cols-4">
-            <TabsTrigger
-              value="overview"
-              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
-            >
-              <LayoutGrid className="size-4" />
-              <span>1. Tổng quan</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="rubric"
-              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
-            >
-              <ListChecks className="size-4" />
-              <span>2. Tiêu chí</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="validation"
-              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
-            >
-              <SlidersHorizontal className="size-4" />
-              <span>3. Kiểm chứng</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="loop"
-              className="h-auto gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors data-[state=active]:bg-foreground data-[state=active]:text-background data-[state=active]:shadow-sm dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-foreground dark:data-[state=active]:text-background sm:text-sm"
-            >
-              <Wrench className="size-4" />
-              <span>4. Sửa Agent</span>
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="overview">
-            <OverviewFunnelTab report={report} onJumpTab={setActiveTab} />
-          </TabsContent>
-          <TabsContent value="rubric">
-            <RubricTab />
-          </TabsContent>
-          <TabsContent value="validation">
-            <ValidationLabTab report={report} />
-          </TabsContent>
-          <TabsContent value="loop">
-            <AgentLoopTab report={report} />
-          </TabsContent>
-        </Tabs>
+        ) : (
+          <>
+            {activeTab === "overview" && (
+              <OverviewTab report={data.report} onJumpTab={setActiveTab} />
+            )}
+            {activeTab === "benchmark" && (
+              <BenchmarkTab
+                cases={data.cases}
+                gateRules={data.report.gate_rules}
+                criteria={data.report.rubric_criteria}
+              />
+            )}
+            {activeTab === "calibration" && (
+              <CalibrationTab calibration={data.calibration} />
+            )}
+            {activeTab === "workflow" && (
+              <WorkflowHandoffTab
+                report={data.report}
+                contract={data.contract}
+                workflow={data.workflow}
+              />
+            )}
+          </>
+        )}
       </main>
 
-      <footer className="mt-10 border-t border-border py-5">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>Lê Sông Thao (2A202603534) | VinSmartFuture Day 3</span>
-          <a
-            href="https://github.com/lesongthao/day3-branded-video-eval"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground underline underline-offset-4 hover:opacity-80"
-          >
-            Mã nguồn GitHub
-          </a>
+      <footer className="mt-10 border-t border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-neutral-400">
+          <span>Báo cáo Ngày 3, lược đồ day3-video-eval-contract/v1.</span>
+          <span className="tabular-nums">
+            {data
+              ? `${data.report.summary_metrics.cases_total} ca chuẩn, Judge V2 Kappa ${formatVi(data.report.summary_metrics.judge_v2_kappa, 3)}, tiết kiệm ${formatVi(data.report.summary_metrics.credit_saving_pct, 2)}% credit.`
+              : "Đang nạp dữ liệu kiểm chứng."}
+          </span>
         </div>
       </footer>
     </div>
   );
 }
+
+export default App;

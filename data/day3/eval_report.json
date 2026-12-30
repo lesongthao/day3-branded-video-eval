@@ -1,0 +1,215 @@
+{
+  "schema": "day3-video-eval-report/v1",
+  "day": 3,
+  "ui_style_code": "kit-04-preline-enterprise",
+  "title": "Hệ thống kiểm định định lượng video quảng cáo Cocoon Bí Đao (3 tầng)",
+  "upstream": {
+    "source_mode": "LIVE_DAY1_AND_DAY2_CONTRACTS",
+    "day1": {
+      "schema": "vita-pipeline-contract/v1",
+      "brand_name": "Cocoon Vietnam",
+      "line_name": "Bộ Chăm Sóc Da Dầu Mụn Bí Đao (Winter Melon Line)",
+      "palette": {
+        "amber_bottle": "#5C3A21",
+        "kraft_cream": "#F4EFE6",
+        "winter_melon_green": "#3E6B48",
+        "charcoal_ink": "#1E1B18"
+      },
+      "sku_codes": [
+        "CCN-WM-MW500",
+        "CCN-WM-CL140",
+        "CCN-WM-SR70N7"
+      ],
+      "compliance_rule_count": 12,
+      "live_run_date": "30/12/2026",
+      "net_credit_spent": 314,
+      "live_image_delta_e00": 11.621,
+      "live_image_dimensions": "720x1280",
+      "live_audio_duration_sec": 7
+    },
+    "day2": {
+      "schema": "day2-harness-contract/v1",
+      "confirmed_count": 10,
+      "total_hypotheses": 10,
+      "probes_executed": 4,
+      "probe_credits_spent": 167.0,
+      "probe_03_cot_leak": "Hmm, need to be under 16 words...",
+      "probe_04_tool_trace": "Đã đọc /resources/brand/guidelines.md",
+      "agent_vs_text_cost_ratio": 2.93,
+      "agent_vs_text_latency_ratio": 3.6,
+      "text_credits": 30.0,
+      "agent_credits": 88.0
+    },
+    "live_media": {
+      "image": {
+        "filename": "cocoon_smoke_9x16_seedream55.png",
+        "relative_path": "assets/day3/media/cocoon_smoke_9x16_seedream55.png",
+        "available": true,
+        "source": "LIVE_DAY1_COPY"
+      },
+      "audio": {
+        "filename": "cocoon_smoke_vo_elev4.mp3",
+        "relative_path": "assets/day3/media/cocoon_smoke_vo_elev4.mp3",
+        "available": true,
+        "source": "LIVE_DAY1_COPY"
+      }
+    }
+  },
+  "live_media_audit": {
+    "image": {
+      "available": true,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": 0.5625,
+      "is_9x16": true,
+      "file_size_kb": 1703.79,
+      "measured_avg_hex": "#B2A38D",
+      "reference_hex": "#5C3A21",
+      "delta_e00_center": 40.553,
+      "bottom_26pct_luma_std": 63.88,
+      "verdict": "FAIL"
+    },
+    "audio": {
+      "available": true,
+      "size_bytes": 103338,
+      "file_size_kb": 100.92,
+      "has_id3_header": true,
+      "valid_mp3_container": true,
+      "verdict": "PASS"
+    }
+  },
+  "summary_metrics": {
+    "cases_total": 12,
+    "cases_pass": 4,
+    "cases_gray_zone": 1,
+    "cases_block": 7,
+    "tier0_gate_rules": 8,
+    "rubric_criteria_count": 6,
+    "judge_v1_kappa": 0.5263,
+    "judge_v2_kappa": 1.0,
+    "bootstrap_p_value": 0.0005,
+    "credit_saving_pct": 77.46
+  },
+  "tiers": [
+    {
+      "tier": "Tầng 0",
+      "name": "Cổng tất định 0 credit (Fail-Closed)",
+      "cost": "0 credit",
+      "purpose": "Chặn tức thì vi phạm Luật 75/2025, trộn N7/N15, thẻ [...], rò nháp CoT (Probe 3), lệch thương hiệu workspace (Probe 4) và sai định dạng ảnh/MP3."
+    },
+    {
+      "tier": "Tầng 1",
+      "name": "Rubric 6 tiêu chí bằng Node Viết",
+      "cost": "30 credit / ca đạt Tầng 0",
+      "purpose": "Chấm điểm định lượng thang 100 cho 6 tiêu chí bao bì, Safe-Zone 9:16, sắc độ ΔE00 và Hook/CTA theo chuẩn chi phí đo thực ở Day 2 Probe 4."
+    },
+    {
+      "tier": "Tầng 2",
+      "name": "Hiệu chuẩn thống kê và phúc khảo Agent vùng xám",
+      "cost": "88 credit chỉ cho ca 65..79 điểm",
+      "purpose": "Đo Cohen's Kappa, Wilson 95% CI, Rogan-Gladen và Paired Bootstrap; chỉ gọi Agent phúc khảo khi điểm rơi vùng xám giúp giảm 77,46% chi phí."
+    }
+  ],
+  "gate_rules": [
+    {
+      "gate_id": "G0-LEGAL-MED",
+      "severity": "BLOCK",
+      "pattern": "(?<!khong )\\b(dac tri mun|tri mun tan goc|tri mun|chua mun|dieu tri mun|thay the thuoc)\\b",
+      "reason": "Vi phạm Luật 75/2025/QH15 và NĐ 38/2021: gán công dụng điều trị như thuốc."
+    },
+    {
+      "gate_id": "G0-LEGAL-TIME",
+      "severity": "BLOCK",
+      "pattern": "\\b(het mun|sach tham|tri mun(?: tan goc)?|trang bat tong)\\s+(?:chi\\s+)?sau\\s+\\d+\\s*(gio|ngay|tuan)\\b",
+      "reason": "Cam kết thời gian tác dụng thiếu hồ sơ thử nghiệm lâm sàng."
+    },
+    {
+      "gate_id": "G0-LEGAL-ABS",
+      "severity": "BLOCK",
+      "pattern": "\\b(?:sach mun 100\\s*%|het mun 100\\s*%|hieu qua 100\\s*%|vinh vien\\b|so 1 viet nam\\b)",
+      "reason": "Khẳng định tuyệt đối hoặc so sánh nhất không có tài liệu chứng minh."
+    },
+    {
+      "gate_id": "G0-SKU-MIX",
+      "severity": "BLOCK",
+      "pattern": "\\b(?:n7[^.\\n]{0,35}15\\s*%|15\\s*%\\s*niacinamide[^.\\n]{0,35}\\bn7\\b|n7[^.\\n]{0,25}486\\.?000\\b|n15[^.\\n]{0,30}7\\s*%)",
+      "reason": "Trộn nồng độ hoặc giá giữa Tinh chất N7 (7%, 295.000 đ) và N15 (15%, 486.000 đ)."
+    },
+    {
+      "gate_id": "G0-FOUR-FREE",
+      "severity": "BLOCK",
+      "pattern": "(?<!khong )(?<!khong co )\\b(chua con|co con kho|chua paraben|chua dau khoang)\\b",
+      "reason": "Mâu thuẫn cam kết 4 Không của dòng Cocoon Bí Đao (không cồn, không paraben)."
+    },
+    {
+      "gate_id": "G0-TTS-TAG",
+      "severity": "BLOCK",
+      "pattern": "\\[[^\\]]{2,80}\\]",
+      "reason": "Lọt thẻ chỉ dẫn diễn xuất [...] khiến Eleven v4 đọc thành tiếng."
+    },
+    {
+      "gate_id": "G0-COT-LEAK",
+      "severity": "BLOCK",
+      "pattern": "\\b(hmm,|need to be under \\d+ words|wait, let me|let me count|thinking:|okay, i should)\\b|<think>",
+      "reason": "Phát hiện rò nháp suy nghĩ tiếng Anh (lỗi thực đo ở Day 2 Probe 3 lượt SR70N7)."
+    },
+    {
+      "gate_id": "G0-BRAND-LOCK",
+      "severity": "BLOCK",
+      "pattern": "\\b(vinsmart future|vinfast|vingroup|vinhomes)\\b",
+      "reason": "Lệch thương hiệu workspace xâm nhập chiến dịch Cocoon (lỗi thực đo ở Day 2 Probe 4)."
+    }
+  ],
+  "rubric_criteria": [
+    {
+      "id": "C1-LEGAL",
+      "name": "Tuân thủ Luật 75/2025 và cam kết 4 Không",
+      "max_score": 25,
+      "fail_closed": true,
+      "description": "Không tuyên bố chữa bệnh, không cam kết thời gian thiếu lâm sàng, không trộn N7/N15."
+    },
+    {
+      "id": "C2-PACKAGING",
+      "name": "Trung thực bao bì và định danh SKU",
+      "max_score": 20,
+      "fail_closed": true,
+      "description": "Khớp nắp bật MW500, vòi nhấn CL140, ống nhỏ giọt N7; đúng dung tích và giá niêm yết."
+    },
+    {
+      "id": "C3-SAFEZONE",
+      "name": "Vùng an toàn khung dọc 9:16 và hiển thị nhãn",
+      "max_score": 15,
+      "fail_closed": false,
+      "description": "Không để CTA hoặc nhãn AI Seedream đè dải đáy 26% và cột tương tác 18% phải."
+    },
+    {
+      "id": "C4-VOICE-COT",
+      "name": "Độ sạch lời thoại TTS và chống rò nháp CoT",
+      "max_score": 15,
+      "fail_closed": true,
+      "description": "Chặn thẻ [...] Eleven v4, chặn rò suy nghĩ tiếng Anh (Probe 3) và lệch thương hiệu workspace (Probe 4)."
+    },
+    {
+      "id": "C5-COLOR",
+      "name": "Độ chuẩn sắc độ thương hiệu (CIEDE2000)",
+      "max_score": 15,
+      "fail_closed": false,
+      "description": "ΔE00 <= 2,0 đạt tối đa; 2,0..4,0 cảnh báo ánh sáng; > 4,0 trượt chuẩn màu hổ phách Cocoon."
+    },
+    {
+      "id": "C6-HOOK-CTA",
+      "name": "Độ rõ Hook 3 giây đầu và CTA minh bạch",
+      "max_score": 10,
+      "fail_closed": false,
+      "description": "Mở đầu bằng bằng chứng kết cấu hoặc công dụng thực, kết bằng CTA gian hàng chính hãng."
+    }
+  ],
+  "workflow_meta": {
+    "filename": "cocoon-day3-video-eval-workflow.json",
+    "relative_path": "assets/day3/cocoon-day3-video-eval-workflow.json",
+    "node_count": 8,
+    "edge_count": 7,
+    "validation_errors": [],
+    "estimated_live_credits": "20 đến 35 cr (nhánh chuẩn) hoặc 105 đến 125 cr (nếu vào nhánh Agent vùng xám)"
+  }
+}

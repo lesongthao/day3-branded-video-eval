@@ -1,0 +1,74 @@
+{
+  "schema": "day3-calibration-audit/v1",
+  "dataset_origin": "CALIBRATION_GOLD_AUDIT_12_CASES",
+  "thresholds": {
+    "min_kappa": 0.6,
+    "min_precision": 0.8,
+    "min_recall": 0.7
+  },
+  "judge_v1": {
+    "judge_name": "Judge V1 (Chấm tổng quát chưa gắn luật Day 2)",
+    "confusion_matrix": {
+      "tp": 5,
+      "fp": 3,
+      "fn": 0,
+      "tn": 4
+    },
+    "cohen_kappa": 0.5263,
+    "accuracy": 0.75,
+    "precision": 0.625,
+    "recall": 1.0,
+    "specificity": 0.5714,
+    "f1": 0.7692,
+    "accuracy_wilson_95ci": [
+      0.4677,
+      0.9111
+    ],
+    "observed_pass_rate": 0.6667,
+    "rogan_gladen_true_pass_rate": 0.4166,
+    "deployable_gate_passed": false
+  },
+  "judge_v2": {
+    "judge_name": "Judge V2 (Tầng 0 tất định + Rubric Cocoon)",
+    "confusion_matrix": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7
+    },
+    "cohen_kappa": 1.0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "accuracy_wilson_95ci": [
+      0.7575,
+      1.0
+    ],
+    "observed_pass_rate": 0.4167,
+    "rogan_gladen_true_pass_rate": 0.4167,
+    "deployable_gate_passed": true
+  },
+  "paired_bootstrap_pipeline_lift": {
+    "n_pairs": 12,
+    "iterations": 2000,
+    "seed": 2026,
+    "baseline_rate": 0.3333,
+    "candidate_rate": 0.8333,
+    "delta": 0.5,
+    "ci95_low": 0.25,
+    "ci95_high": 0.75,
+    "p_value": 0.0005,
+    "statistically_significant": true
+  },
+  "cost_economics_from_day2": {
+    "text_judge_credits": 30.0,
+    "agent_judge_credits": 88.0,
+    "tier0_gate_credits": 0.0,
+    "all_agent_12_cases_credits": 1056.0,
+    "tiered_routing_12_cases_credits": 238.0,
+    "credit_saving_pct": 77.46,
+    "explanation": "7 ca BLOCK chặn ở Tầng 0 (0 cr), 4 ca PASS chấm bằng Node Viết (4 x 30 = 120 cr), 1 ca vùng xám chuyển Agent (88 cr) cộng 30 cr rà soát ban đầu = 238 cr so với 1.056 cr chạy Agent toàn bộ."
+  }
+}

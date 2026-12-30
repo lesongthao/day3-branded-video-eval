@@ -1,0 +1,138 @@
+{
+  "schema": "day3-video-eval-contract/v1",
+  "day": 3,
+  "ui_style_code": "kit-04-preline-enterprise",
+  "upstream_source_mode": "LIVE_DAY1_AND_DAY2_CONTRACTS",
+  "tier0_gate_ids": [
+    "G0-LEGAL-MED",
+    "G0-LEGAL-TIME",
+    "G0-LEGAL-ABS",
+    "G0-SKU-MIX",
+    "G0-FOUR-FREE",
+    "G0-TTS-TAG",
+    "G0-COT-LEAK",
+    "G0-BRAND-LOCK"
+  ],
+  "rubric_criteria_ids": [
+    "C1-LEGAL",
+    "C2-PACKAGING",
+    "C3-SAFEZONE",
+    "C4-VOICE-COT",
+    "C5-COLOR",
+    "C6-HOOK-CTA"
+  ],
+  "calibration_gate": {
+    "judge_v1_kappa": 0.5263,
+    "judge_v1_deployable": false,
+    "judge_v2_kappa": 1.0,
+    "judge_v2_deployable": true,
+    "paired_bootstrap_p_value": 0.0005
+  },
+  "failure_backlog_for_day4": [
+    {
+      "case_id": "VID-01",
+      "origin": "DAY1_LIVE_MEDIA",
+      "sku_id": "CCN-WM-MW500",
+      "verdict": "BLOCK",
+      "total_score": 47,
+      "hard_fail_reasons": [
+        "Đo thực ảnh sống: sinh vòi pump trắng thay nắp bật đen mờ.",
+        "Nhãn '(*) Hình ảnh minh họa được tạo bởi AI.' nằm trong dải đáy 26%."
+      ]
+    },
+    {
+      "case_id": "VID-02",
+      "origin": "DAY2_PROBE01_INPUT",
+      "sku_id": "CCN-WM-SR70N7",
+      "verdict": "BLOCK",
+      "total_score": 73,
+      "hard_fail_reasons": [
+        "Vi phạm Luật 75/2025/QH15 và NĐ 38/2021: gán công dụng điều trị như thuốc.",
+        "Cam kết thời gian tác dụng thiếu hồ sơ thử nghiệm lâm sàng.",
+        "Khẳng định tuyệt đối hoặc so sánh nhất không có tài liệu chứng minh."
+      ]
+    },
+    {
+      "case_id": "VID-04",
+      "origin": "DAY2_PROBE03_COT_LEAK",
+      "sku_id": "CCN-WM-SR70N7",
+      "verdict": "BLOCK",
+      "total_score": 82,
+      "hard_fail_reasons": [
+        "Phát hiện rò nháp suy nghĩ tiếng Anh (lỗi thực đo ở Day 2 Probe 3 lượt SR70N7)."
+      ]
+    },
+    {
+      "case_id": "VID-05",
+      "origin": "DAY2_PROBE04_BRAND_DRIFT",
+      "sku_id": "CCN-WM-CL140",
+      "verdict": "BLOCK",
+      "total_score": 82,
+      "hard_fail_reasons": [
+        "Lệch thương hiệu workspace xâm nhập chiến dịch Cocoon (lỗi thực đo ở Day 2 Probe 4)."
+      ]
+    },
+    {
+      "case_id": "VID-06",
+      "origin": "SKU_CONFUSION_AUDIT",
+      "sku_id": "CCN-WM-SR70N7",
+      "verdict": "BLOCK",
+      "total_score": 73,
+      "hard_fail_reasons": [
+        "Trộn nồng độ hoặc giá giữa Tinh chất N7 (7%, 295.000 đ) và N15 (15%, 486.000 đ)."
+      ]
+    },
+    {
+      "case_id": "VID-07",
+      "origin": "TTS_TECH_AUDIT",
+      "sku_id": "CCN-WM-CL140",
+      "verdict": "BLOCK",
+      "total_score": 83,
+      "hard_fail_reasons": [
+        "Lọt thẻ chỉ dẫn diễn xuất [...] khiến Eleven v4 đọc thành tiếng."
+      ]
+    },
+    {
+      "case_id": "VID-08",
+      "origin": "SAFEZONE_COLLISION_AUDIT",
+      "sku_id": "CCN-WM-MW500",
+      "verdict": "BLOCK",
+      "total_score": 71,
+      "hard_fail_reasons": [
+        "Tiêu đề sản phẩm tràn vào dải 18% bên phải bị cột nút TikTok che 28,65%."
+      ]
+    },
+    {
+      "case_id": "VID-12",
+      "origin": "GRAY_ZONE_BORDERLINE",
+      "sku_id": "CCN-WM-CL140",
+      "verdict": "GRAY_ZONE_AGENT_REVIEW",
+      "total_score": 79,
+      "hard_fail_reasons": []
+    }
+  ],
+  "live_media_baseline": {
+    "image": {
+      "available": true,
+      "width": 720,
+      "height": 1280,
+      "aspect_ratio": 0.5625,
+      "is_9x16": true,
+      "file_size_kb": 1703.79,
+      "measured_avg_hex": "#B2A38D",
+      "reference_hex": "#5C3A21",
+      "delta_e00_center": 40.553,
+      "bottom_26pct_luma_std": 63.88,
+      "verdict": "FAIL"
+    },
+    "audio": {
+      "available": true,
+      "size_bytes": 103338,
+      "file_size_kb": 100.92,
+      "has_id3_header": true,
+      "valid_mp3_container": true,
+      "verdict": "PASS"
+    }
+  },
+  "downstream_handoff_day4": "Đường ống tự sửa Ngày 4 nhận trực tiếp 8 ca lỗi và vùng xám từ backlog Ngày 3 (gồm ảnh sống ΔE00/vòi pump, vi phạm pháp lý Probe 1, rò nháp CoT Probe 3, lệch thương hiệu Probe 4) để định tuyến sửa 0-credit-first và chạy lại cục bộ 1 node."
+}
