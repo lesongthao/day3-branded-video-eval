@@ -179,7 +179,7 @@
           {
             "gate_id": "G0-COT-LEAK",
             "severity": "BLOCK",
-            "matched": "need to be under 16 words",
+            "matched": "hmm,",
             "reason": "Phát hiện rò nháp suy nghĩ tiếng Anh (lỗi thực đo ở Day 2 Probe 3 lượt SR70N7)."
           }
         ]

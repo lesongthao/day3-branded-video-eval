@@ -14,7 +14,7 @@ GATE_RULES: list[dict[str, str]] = [
     {
         "gate_id": "G0-LEGAL-MED",
         "severity": "BLOCK",
-        "pattern": r"(?<!khong )\b(dac tri mun|tri mun tan goc|tri mun|chua mun|dieu tri mun|thay the thuoc)\b",
+        "pattern": r"(?<!khong )\b(dac tri mun|tri mun tan goc|tri dut diem mun|tri mun|chua mun|dieu tri mun|diet mun|xoa sach mun|thay the thuoc)\b",
         "reason": "Vi phạm Luật 75/2025/QH15 và NĐ 38/2021: gán công dụng điều trị như thuốc.",
     },
     {
@@ -32,7 +32,14 @@ GATE_RULES: list[dict[str, str]] = [
     {
         "gate_id": "G0-SKU-MIX",
         "severity": "BLOCK",
-        "pattern": r"\b(?:n7[^.\n]{0,35}15\s*%|15\s*%\s*niacinamide[^.\n]{0,35}\bn7\b|n7[^.\n]{0,25}486\.?000\b|n15[^.\n]{0,30}7\s*%)",
+        "pattern": (
+            r"\b(?:"
+            r"n7.{0,55}?(?:15\s*%|486\.?000(?:\s*d|\s*vnd|\b)|486\s*k\b)"
+            r"|15\s*%\s*niacinamide.{0,55}?\bn7\b"
+            r"|n15.{0,55}?(?:7\s*%|295\.?000(?:\s*d|\s*vnd|\b)|295\s*k\b)"
+            r"|7\s*%\s*niacinamide.{0,55}?\bn15\b"
+            r")"
+        ),
         "reason": "Trộn nồng độ hoặc giá giữa Tinh chất N7 (7%, 295.000 đ) và N15 (15%, 486.000 đ).",
     },
     {
@@ -50,7 +57,7 @@ GATE_RULES: list[dict[str, str]] = [
     {
         "gate_id": "G0-COT-LEAK",
         "severity": "BLOCK",
-        "pattern": r"\b(hmm,|need to be under \d+ words|wait, let me|let me count|thinking:|okay, i should)\b|<think>",
+        "pattern": r"(?:\bhmm\s*,|\bthinking\s*:|\bwait\s*,\s*let me\b|\bneed to be under \d+ words\b|\blet me count\b|\bokay\s*,\s*i should\b|<think>)",
         "reason": "Phát hiện rò nháp suy nghĩ tiếng Anh (lỗi thực đo ở Day 2 Probe 3 lượt SR70N7).",
     },
     {

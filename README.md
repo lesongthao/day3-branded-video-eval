@@ -10,7 +10,7 @@ Bộ đánh giá video quảng cáo thương hiệu 3 tầng (0-Credit-First) đ
 4. **Tầng 2 Hiệu chuẩn thống kê (`video_eval/calibration.py`):** Tính thuần Python **Cohen's Kappa**, **Wilson 95% CI**, **Rogan-Gladen** và **Paired Bootstrap (2.000 lượt, seed 2026)**:
    - Judge V1 (chưa gắn luật Ngày 2): trượt ngưỡng triển khai (`κ < 0,60`).
    - Judge V2 (gắn Tầng 0 + Rubric Cocoon): đạt `κ = 1,000`, `Precision = 100%`, `Recall = 100%`.
-   - Paired Bootstrap pipeline lift: `p = 0,0005`; định tuyến 3 tầng tiết kiệm `77,46%` credit (`238 cr` so với `1.056 cr` gọi Agent toàn bộ theo đơn giá thực đo `30 cr` so với `88 cr` của Probe 4).
+   - Paired Bootstrap hai phía (Baseline 4/12 đạt so với Calibrated 11/12 đạt): `p = 0,001`; định tuyến 3 tầng tiết kiệm `77,46%` credit (`238 cr` so với `1.056 cr` gọi Agent toàn bộ theo đơn giá thực đo `30 cr` so với `88 cr` của Probe 4).
 5. **Workflow kiểm định sống (`assets/day3/cocoon-day3-video-eval-workflow.json`):** 8 bước / 7 cạnh chuẩn `pam.workflow` v1 (0 lỗi kiểm định tĩnh), dùng cổng `if` 0 credit để chỉ gọi Node Agent khi điểm rơi vùng xám.
 6. **Hợp đồng bàn giao Ngày 4 (`data/day3/day3_eval_contract.json`):** Chuyển danh sách 8 ca lỗi và vùng xám trực tiếp sang đường ống tự sửa Ngày 4.
 

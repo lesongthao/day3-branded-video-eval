@@ -67,7 +67,7 @@ export function WorkflowHandoffTab({ report, contract, workflow }: WorkflowHando
         </div>
 
         <div className="grid gap-5 p-5 lg:grid-cols-12">
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3 lg:col-span-8 dark:border-neutral-700 dark:bg-neutral-800/70">
+          <div className="min-w-0 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3 lg:col-span-8 dark:border-neutral-700 dark:bg-neutral-800/70">
             <svg viewBox="0 0 1860 480" className="h-[300px] w-full min-w-[680px]">
               {edges.map((edge) => {
                 const s = nodeMap.get(edge.source);
@@ -143,7 +143,7 @@ export function WorkflowHandoffTab({ report, contract, workflow }: WorkflowHando
             </svg>
           </div>
 
-          <div className="flex flex-col gap-2 rounded-lg bg-gray-50 p-4 lg:col-span-4 dark:bg-neutral-800/70">
+          <div className="flex min-w-0 flex-col gap-2 rounded-lg bg-gray-50 p-4 lg:col-span-4 dark:bg-neutral-800/70">
             <div className="flex items-center gap-2 text-xs font-semibold text-gray-900 dark:text-white">
               <GitBranch className="size-4 text-blue-600 dark:text-blue-400" />
               Cấu hình bước: {selectedNode?.id}

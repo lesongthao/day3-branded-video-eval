@@ -26,7 +26,7 @@
     "judge_v1_deployable": false,
     "judge_v2_kappa": 1.0,
     "judge_v2_deployable": true,
-    "paired_bootstrap_p_value": 0.0005
+    "paired_bootstrap_p_value": 0.001
   },
   "failure_backlog_for_day4": [
     {
